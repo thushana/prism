@@ -16,7 +16,10 @@ describe("resolveCheckoutRoot", () => {
       path.join(root, "package.json"),
       JSON.stringify({ name: "demo-app" })
     );
-    writeFileSync(path.join(root, "pnpm-workspace.yaml"), "packages:\n  - apps/*\n");
+    writeFileSync(
+      path.join(root, "pnpm-workspace.yaml"),
+      "packages:\n  - apps/*\n"
+    );
     writeFileSync(
       path.join(appRoot, "package.json"),
       JSON.stringify({ name: "web" })

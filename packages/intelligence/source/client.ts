@@ -138,10 +138,7 @@ export function getEmbeddingModelId(
   const documentModel =
     process.env.AI_EMBEDDING_MODEL?.trim() || DEFAULT_EMBEDDING_MODEL;
   if (purpose === "query") {
-    return (
-      process.env.AI_EMBEDDING_QUERY_MODEL?.trim() ||
-      documentModel
-    );
+    return process.env.AI_EMBEDDING_QUERY_MODEL?.trim() || documentModel;
   }
   return documentModel;
 }
@@ -204,8 +201,7 @@ export function getEmbeddingModel(modelId?: string): EmbeddingModel {
  * Reranking model through Gateway. Requires AI_RERANK_MODEL (or an explicit id).
  */
 export function getRerankingModel(modelId?: string): RerankingModel {
-  const resolved =
-    modelId?.trim() || getRerankModelId();
+  const resolved = modelId?.trim() || getRerankModelId();
   if (!resolved) {
     throw new Error(
       "No rerank model configured. Set AI_RERANK_MODEL or pass model explicitly."
@@ -335,8 +331,7 @@ export interface RerankDocumentsResult {
 export async function rerankDocuments(
   options: RerankDocumentsOptions
 ): Promise<RerankDocumentsResult> {
-  const modelId =
-    options.model?.trim() || getRerankModelId();
+  const modelId = options.model?.trim() || getRerankModelId();
   if (!modelId) {
     throw new Error(
       "No rerank model configured. Set AI_RERANK_MODEL or pass model explicitly."

@@ -1517,12 +1517,12 @@ AI_EMBEDDING_DIMENSIONS=1024
 
 Prism owns the **Gateway embed / rerank client** so Child Apps do not fork `@ai-sdk/gateway` wrappers. Civic chunk schema, hybrid SQL, and re-vectorize jobs stay in the app (e.g. City Observatory ADR 010 / retrieval-embeddings plan).
 
-| Helper | Role |
-| ------ | ---- |
-| `embedText` | `embed` / `embedMany` with env model + dimensions; retry + cost hooks |
-| `rerankDocuments` | Gateway `rerank` when `AI_RERANK_MODEL` (or an explicit model) is set |
-| `getEmbeddingModelId` / `getEmbeddingDimensions` / `getRerankModelId` | Read active config from env |
-| `halfvec` (from `database/vector`) | Shared Drizzle column helper; apps enable `vector` in their migrations |
+| Helper                                                                | Role                                                                   |
+| --------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| `embedText`                                                           | `embed` / `embedMany` with env model + dimensions; retry + cost hooks  |
+| `rerankDocuments`                                                     | Gateway `rerank` when `AI_RERANK_MODEL` (or an explicit model) is set  |
+| `getEmbeddingModelId` / `getEmbeddingDimensions` / `getRerankModelId` | Read active config from env                                            |
+| `halfvec` (from `database/vector`)                                    | Shared Drizzle column helper; apps enable `vector` in their migrations |
 
 **Defaults (configurable, not a product bake-off):** `alibaba/qwen3-embedding-8b` at **1024** dimensions via AI Gateway. Same id for document and query unless `AI_EMBEDDING_QUERY_MODEL` overrides. Record `embeddingModel` + dimensions on every written vector in the Child App.
 
