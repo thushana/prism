@@ -25,6 +25,16 @@ const PRISM_SKILLS_DIR = path.join(PRISM_DIR, ".cursor", "skills");
 const PARENT_SKILLS_DIR = path.join(PARENT_DIR, ".cursor", "skills");
 const PRISM_COMMANDS_DIR = path.join(PRISM_DIR, ".cursor", "commands");
 const PARENT_COMMANDS_DIR = path.join(PARENT_DIR, ".cursor", "commands");
+const PRISM_WORKTREES_TEMPLATE = path.join(
+  PRISM_DIR,
+  "templates",
+  "worktrees.json"
+);
+const PARENT_WORKTREES_JSON = path.join(
+  PARENT_DIR,
+  ".cursor",
+  "worktrees.json"
+);
 
 export type SyncCommandsOptions = {
   /** Copy even when parent files look current */
@@ -139,6 +149,8 @@ export function syncCommands(options: SyncCommandsOptions = {}): void {
     removeDir(PARENT_COMMANDS_DIR);
   }
 
+  seedWorktreesJson({ quiet });
+
   const skillNames = listSkillNames(PRISM_SKILLS_DIR);
   if (skillNames.length === 0) {
     if (!quiet) {
@@ -176,6 +188,25 @@ export function syncCommands(options: SyncCommandsOptions = {}): void {
     console.log(
       `✅ Copied ${skillNames.length} skill(s) to ${PARENT_SKILLS_DIR}`
     );
+  }
+}
+
+/** Create host `.cursor/worktrees.json` from Prism template when missing. */
+function seedWorktreesJson(options: { quiet?: boolean } = {}): void {
+  const { quiet = false } = options;
+  if (!fs.existsSync(PRISM_WORKTREES_TEMPLATE)) {
+    if (!quiet) {
+      console.warn(`⚠️  Missing template: ${PRISM_WORKTREES_TEMPLATE}`);
+    }
+    return;
+  }
+  if (fs.existsSync(PARENT_WORKTREES_JSON)) {
+    return;
+  }
+  fs.mkdirSync(path.dirname(PARENT_WORKTREES_JSON), { recursive: true });
+  fs.copyFileSync(PRISM_WORKTREES_TEMPLATE, PARENT_WORKTREES_JSON);
+  if (!quiet) {
+    console.log(`✅ Seeded ${PARENT_WORKTREES_JSON}`);
   }
 }
 

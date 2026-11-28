@@ -1,0 +1,7 @@
+{
+  "setup-worktree-unix": [
+    "git submodule update --init --recursive",
+    "pnpm install",
+    "test -f apps/web/.env || ln -sfn \"$ROOT_WORKTREE_PATH/apps/web/.env\" apps/web/.env"
+  ]
+}

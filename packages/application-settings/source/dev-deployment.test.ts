@@ -105,6 +105,12 @@ describe("resolveWorktreeLabel", () => {
       "pathtogo"
     );
   });
+
+  it("uses {N}-{slug} basenames as the worktree label", () => {
+    expect(resolveWorktreeLabel("/tmp/2-notes", "city-observatory")).toBe(
+      "2-notes"
+    );
+  });
 });
 
 describe("resolvePrismBetterAuthUrl", () => {

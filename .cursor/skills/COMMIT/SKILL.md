@@ -57,6 +57,8 @@ Treat a commit as **final** when any of these is true:
 
 Otherwise treat as **interim**.
 
+**Multi-workstream / linked worktrees:** do not bump, `v*` tag, or push a tag until the **product manager has reviewed and tested** that workstream (or the merged result on main) and signed off. Worktree agent commits stay **interim**. After PM sign-off, merge to main in merge-slot order, then run the plan’s final COMMIT on main. If PM has not signed off, keep interim even if the plan text said “final.”
+
 | | Interim | Final |
 |--|---------|--------|
 | Message + local commit | yes | yes |

@@ -159,7 +159,8 @@ export function resolveNameIdentifier(
 /**
  * Worktree subdomain label from the checkout directory basename.
  * Main checkout (basename === nameIdentifier) → `undefined`.
- * `city-observatory-pdf` + nameIdentifier `city-observatory` → `pdf`.
+ * Preferred linked trees use `{N}-{slug}` only (`2-notes` → `2-notes`).
+ * Legacy prefixed folders still strip (`city-observatory-pdf` → `pdf`).
  */
 export function resolveWorktreeLabel(
   checkoutRoot: string | undefined,

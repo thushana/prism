@@ -1245,6 +1245,20 @@ function writeAppEnvFiles(appRoot: string): void {
   }
 }
 
+function generateConsumerWorktreesJson(repoRoot: string): void {
+  const templatePath = path.join(PRISM_ROOT, "templates", "worktrees.json");
+  const targetPath = path.join(repoRoot, ".cursor", "worktrees.json");
+  if (!fs.existsSync(templatePath)) {
+    log.warn(`worktrees.json template missing at ${templatePath}`);
+    return;
+  }
+  if (fs.existsSync(targetPath)) {
+    return;
+  }
+  fs.mkdirSync(path.dirname(targetPath), { recursive: true });
+  fs.copyFileSync(templatePath, targetPath);
+}
+
 function generateConsumerGitignore(repoRoot: string): void {
   const gitignore = `# dependencies (never commit installs)
 /node_modules
@@ -1579,7 +1593,11 @@ pnpm run db:push
 pnpm run dev
 \`\`\`
 
-Open http://localhost:3000 (or the port in \`apps/web/package.json\`).
+Open the Prism dev URL from \`apps/web/config.prism.json\` (\`http://{nameIdentifier}.localhost:{port}\`).
+
+### Linked worktrees
+
+Parallel agent checkouts use folder basename \`{N}-{slug}\` (e.g. \`2-notes\`) next to the main \`{nameIdentifier}\` repo — not \`{nameIdentifier}-{N}-{slug}\`. Dev URL: \`http://{N}-{slug}.{nameIdentifier}.localhost:{hashedPort}\`. Bootstrap: \`.cursor/worktrees.json\` (submodule + \`pnpm install\` + symlink \`apps/web/.env\` from the main tree when missing). Multi-workstream kickoffs: Prism \`/PLAN\` skill.
 
 ### Documentation
 
@@ -1947,6 +1965,7 @@ export async function runGenerateCommand(
       await generateConsumerHusky(repoRoot);
       generateConsumerWorkspaceCi(repoRoot);
       generateConsumerGitignore(repoRoot);
+      generateConsumerWorktreesJson(repoRoot);
       generateConsumerRepoDocs(repoRoot, appName, templateVars);
       generateConsumerReadme(repoRoot, appName, templateVars);
     }
