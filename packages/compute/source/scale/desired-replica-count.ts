@@ -31,6 +31,7 @@ export function desiredReplicaCount(input: DesiredReplicaCountInput): number {
 
 /** Starting policy hosts may override. See COMPUTE-Prism.md. */
 export const DEFAULT_HEAVY_REPLICA_POLICY: DesiredReplicaCountPolicy = {
-  maxReplicaCount: 8,
+  // Fly Free plan Machine cap. Hosts on a larger plan override it.
+  maxReplicaCount: 3,
   queuedJobsPerReplica: 10,
 };

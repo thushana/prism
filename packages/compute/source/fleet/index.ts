@@ -3,10 +3,11 @@ export {
   type FlyMachinesProviderOptions,
 } from "./fly-machines-provider";
 export { createLocalProvider } from "./local-provider";
-export type {
-  EnsureReplicaCountResult,
-  FleetMachineRef,
-  FleetProvider,
-  FleetStatus,
-  StopMachineOptions,
+export {
+  fleetNeedsIdleSweep,
+  type EnsureReplicaCountResult,
+  type FleetMachineRef,
+  type FleetProvider,
+  type FleetStatus,
+  type StopMachineOptions,
 } from "./types";

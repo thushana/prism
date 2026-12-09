@@ -48,7 +48,16 @@ Verified in `desiredReplicaCount` and `createFlyMachinesProvider`:
 - An app with **zero** machines cannot be scaled by the adapter. The host seeds one stopped machine; the adapter reports the shortfall.
 - SIGTERM / abort of an in-flight claim (reschedule, no attempt spent) is **host** behavior (CLI + job engine). A hard kill uses the host’s lease reclaim.
 
-`DEFAULT_HEAVY_REPLICA_POLICY` (`maxReplicaCount: 8`, `queuedJobsPerReplica: 10`) is a starting policy. Hosts may override.
+Idle shape (Fly adapter):
+
+- **Seed** is the one machine kept at rest: a config with an `image` that is not `auto_destroy: true`. Launch-managed records (`metadata.fly_platform_version = v2`, from `fly deploy`) rank first, then lowest ID.
+- **Clone** is a copy of the seed config with `auto_destroy: true` and the Launch marker removed. Fly deletes it with its rootfs when the process exits.
+- `ensureReplicaCount(n > 0)` starts stopped machines before creating clones. It never edits the seed or deletes anything.
+- `ensureReplicaCount(0)` stops started machines, then deletes stopped seed surplus and stopped clones until one seed remains. It defers deletes while the seed is not stopped. Unclassified records are never deleted.
+- Every Machine in the app is adapter-owned. Point the adapter only at a dedicated worker app with no volumes or unrelated Machines.
+- `FleetStatus.machineCount` counts records. `fleetNeedsIdleSweep(status)` is true when a replica is started or `machineCount > 1`, so hosts run the idle call even when nothing is started.
+
+`DEFAULT_HEAVY_REPLICA_POLICY` (`maxReplicaCount: 3`, `queuedJobsPerReplica: 10`) matches the Fly Free plan Machine cap. Hosts may override. Pass the same cap as `maxMachineCount` so creates cannot exceed desired. Hosts own the scale lock and job counts.
 
 ## What the host keeps
 

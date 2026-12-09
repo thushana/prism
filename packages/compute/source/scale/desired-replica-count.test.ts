@@ -39,6 +39,6 @@ describe("desiredReplicaCount", () => {
         runningCount: 0,
         policy: DEFAULT_HEAVY_REPLICA_POLICY,
       })
-    ).toBe(8);
+    ).toBe(3);
   });
 });

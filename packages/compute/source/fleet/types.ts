@@ -3,7 +3,18 @@ export type FleetStatus = {
   actualReplicaCount: number;
   healthy: boolean;
   detail?: string;
+  /** Machine records in the app (started, stopped, or transitioning). Fly only. */
+  machineCount?: number;
 };
+
+/**
+ * Whether a host should run `ensureReplicaCount(0)` even though the backlog is
+ * empty: a started Machine needs stopping, or stopped surplus records need
+ * deleting down to one seed.
+ */
+export function fleetNeedsIdleSweep(status: FleetStatus): boolean {
+  return status.actualReplicaCount > 0 || (status.machineCount ?? 0) > 1;
+}
 
 export type EnsureReplicaCountResult = {
   /** Replicas running (or starting) after the call. */

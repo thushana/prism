@@ -1,6 +1,7 @@
 export {
   createFlyMachinesProvider,
   createLocalProvider,
+  fleetNeedsIdleSweep,
   type EnsureReplicaCountResult,
   type FleetMachineRef,
   type FleetProvider,
