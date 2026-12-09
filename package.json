@@ -1,6 +1,6 @@
 {
   "name": "@prism/core",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "description": "Prism Core - Foundational infrastructure for Next.js applications with TypeScript, Tailwind CSS, Drizzle ORM, and AI capabilities",
   "private": true,
   "packageManager": "pnpm@11.5.0+sha512.dbfcc4f81cf48597afd4bc391ffdf12c11f1a9fb83a395bfa6b0a2d9cc2fd8ffebafdb1ccbd529632153f793904c2615b7f09fe1a345473fd1c35845172a8eb1",
@@ -94,13 +94,13 @@
   },
   "devDependencies": {
     "@typescript/typescript6": "^6.0.2",
-    "concurrently": "^10.0.7",
-    "eslint": "^10.15.0",
+    "concurrently": "^10.1.0",
+    "eslint": "^10.16.0",
     "eslint-config-next": "16.4.6",
     "husky": "^9.1.7",
-    "knip": "^6.48.0",
-    "lint-staged": "^17.6.2",
-    "prettier": "^3.10.1",
+    "knip": "^6.55.0",
+    "lint-staged": "^17.7.0",
+    "prettier": "^3.10.2",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2"
