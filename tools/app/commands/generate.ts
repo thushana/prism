@@ -1136,7 +1136,6 @@ export { prismConfigBaseSchema as prismConfigSchema, type PrismConfigBase as Pri
 
   const indexTs = `import appConfigJson from "../../config.app.json";
 import prismConfigJson from "../../config.prism.json";
-import { resolveDevDeployment } from "application-settings/dev-deployment";
 import {
   prismConfigBaseSchema,
   resolveAuthenticationGateMode,
@@ -1144,12 +1143,26 @@ import {
 } from "application-settings/prism-config-schema";
 import { appConfigSchema, type AppConfig } from "./schema";
 
+/**
+ * Client-safe app config from JSON only.
+ * Dev deployment (port/host/url) lives in ./dev-deployment — that module uses
+ * node:fs and must stay off the client graph.
+ */
+
 export const appConfig: AppConfig = appConfigSchema.parse(appConfigJson);
 
 export const prismConfig = prismConfigBaseSchema.parse(prismConfigJson);
 
 /** Prism-standard app chrome (from config.prism.json → app). */
 export const prismApp = prismConfig.app;
+
+export const SIGN_IN_PATH_DROP_OFF = resolveSignInPathDropOff(prismConfig);
+
+export const AUTH_GATE_MODE = resolveAuthenticationGateMode(prismConfig);
+`;
+
+  const devDeploymentTs = `import { resolveDevDeployment } from "application-settings/dev-deployment";
+import { prismConfig } from "./index";
 
 export const devDeployment = resolveDevDeployment(prismConfig, {
   monorepoPackageName: "${appName}",
@@ -1159,10 +1172,6 @@ export const DEV_PORT = devDeployment.port;
 export const DEV_HOST = devDeployment.host;
 export const DEV_APP_URL = devDeployment.url;
 export const DEV_APP_ORIGINS = devDeployment.origins;
-
-export const SIGN_IN_PATH_DROP_OFF = resolveSignInPathDropOff(prismConfig);
-
-export const AUTH_GATE_MODE = resolveAuthenticationGateMode(prismConfig);
 `;
 
   fs.writeFileSync(path.join(configDir, "schema.ts"), schemaTs, "utf-8");
@@ -1172,6 +1181,11 @@ export const AUTH_GATE_MODE = resolveAuthenticationGateMode(prismConfig);
     "utf-8"
   );
   fs.writeFileSync(path.join(configDir, "index.ts"), indexTs, "utf-8");
+  fs.writeFileSync(
+    path.join(configDir, "dev-deployment.ts"),
+    devDeploymentTs,
+    "utf-8"
+  );
 }
 
 function generateAppScaffoldFiles(

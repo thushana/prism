@@ -46,7 +46,7 @@ Public self-sign-up is **disabled** in `createPrismAuth` (`disableSignUp: true`)
 
 ## App wiring (template / generated apps)
 
-1. **Instance** — `library/authentication/authentication.ts` calls `createPrismAuth({ db, schema, secret, baseURL, trustedOrigins, rpName })`. Passkeys are **on by default** when `rpName` is set (use `readApplicationSettings().nameDisplay` from `config.prism.json`). Include `resolveTrustedAuthOrigins(BETTER_AUTH_URL, DEV_APP_ORIGINS)` so `{nameIdentifier}.localhost` works when `.env` still points at `localhost`.
+1. **Instance** — `library/authentication/authentication.ts` calls `createPrismAuth({ db, schema, secret, baseURL, trustedOrigins, rpName })`. Passkeys are **on by default** when `rpName` is set (use `readApplicationSettings().nameDisplay` from `config.prism.json`). Include `resolveTrustedAuthOrigins(BETTER_AUTH_URL, DEV_APP_ORIGINS)` (import `DEV_APP_ORIGINS` from `library/config/dev-deployment`, not `library/config`) so `{nameIdentifier}.localhost` works when `.env` still points at `localhost`.
 2. **Browser client** — `createPrismAuthClient()` uses `window.location.origin` so fetches stay same-origin when users visit `{nameIdentifier}.localhost` while `BETTER_AUTH_URL` is still `localhost`.
 3. **Gates** — `library/authentication/authentication-gates.ts` calls `createAuthGates(auth, { signInPathDropOff: SIGN_IN_PATH_DROP_OFF })`. `SIGN_IN_PATH_DROP_OFF` comes from `library/config` (set via `authentication.signInPathDropOff` in `config.prism.json`; default `/`).
 4. **API keys** — `library/authentication/authentication-api.ts` exports `requireApiAuthentication` (async; use `await` in route handlers).
