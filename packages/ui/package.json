@@ -14,7 +14,7 @@
     "generate:colors": "node scripts/generate-material-colors.js",
     "generate:tailwind-colors": "node scripts/generate-tailwind-colors.js",
     "typecheck": "tsc --noEmit",
-    "lint": "eslint components source styles",
+    "lint": "node ../../scripts/run-eslint.cjs components source styles",
     "test": "vitest",
     "test:run": "vitest run"
   },

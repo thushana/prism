@@ -6,7 +6,7 @@
   "scripts": {
     "start": "tsx app/tools.ts",
     "typecheck": "tsc --noEmit",
-    "lint": "eslint app --ext .ts",
+    "lint": "node ../scripts/run-eslint.cjs app",
     "test": "vitest",
     "test:run": "vitest run"
   },

@@ -21,6 +21,6 @@
     "test": "vitest",
     "test:run": "vitest run",
     "typecheck": "tsc --noEmit",
-    "lint": "eslint source"
+    "lint": "node ../../scripts/run-eslint.cjs source"
   }
 }

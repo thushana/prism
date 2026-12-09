@@ -34,7 +34,7 @@
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "lint": "eslint source",
+    "lint": "node ../../scripts/run-eslint.cjs source",
     "test": "vitest",
     "test:run": "vitest run"
   }

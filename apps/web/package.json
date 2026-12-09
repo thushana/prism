@@ -7,7 +7,7 @@
     "assert:required-env": "tsx ../../scripts/assert-required-env.ts",
     "build": "pnpm run assert:required-env && next build",
     "start": "next start",
-    "lint": "eslint app",
+    "lint": "node ../../scripts/run-eslint.cjs app",
     "format": "prettier --write \"app/**/*.{ts,tsx}\" \"*.{ts,tsx}\" \"*.{js,mjs}\"",
     "typecheck": "tsc --noEmit",
     "db:generate": "drizzle-kit generate --config=database/drizzle.config.ts",
