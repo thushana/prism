@@ -117,7 +117,7 @@ const config: KnipConfig = {
     },
     "packages/intelligence": {
       paths: loggerPathsFromPackage,
-      ignoreDependencies: ["ai", "logger"],
+      ignoreDependencies: ["logger"],
     },
     "packages/database": {
       drizzle: { config: [] },

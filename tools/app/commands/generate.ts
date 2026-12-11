@@ -167,10 +167,10 @@ type AppsWebVersionPins = {
 /** Prefer pins from `apps/web/package.json` so generated apps track the reference app. */
 function readAppsWebVersionPins(prismRoot: string | null): AppsWebVersionPins {
   const fallback: AppsWebVersionPins = {
-    next: "16.4.6",
+    next: "16.5.1",
     react: "19.3.1",
     reactDom: "19.3.1",
-    eslintConfigNext: "16.4.6",
+    eslintConfigNext: "16.5.1",
     mapboxGl: "^3.35.0",
     maplibreGl: "^6.19.0",
     betterAuth: "1.7.25",
